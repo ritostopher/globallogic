@@ -1,0 +1,23 @@
+services:
+  train-ticket:
+    image: node:24.17.0
+    container_name: train_ticket
+    working_dir: /app
+    # command: npm run dev
+    command: bash
+    tty: true
+    volumes:
+      - ./:/app
+    ports:
+      - 3000:3000
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS --max-time 5 http://localhost:3000/healthcheck || exit 1"]
+      interval: 30s
+      retries: 3
+      start_period: 20s
+      timeout: 10s
+    networks:
+      - train-ticket
+
+networks:
+  train-ticket:
